@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local studio outputs & secrets (never commit)
+config_canal.json
+*.mp4
+*.mkv
+*.mp3
+*.wav
+*.srt
+*.ass
+*.jpg
+*.jpeg
+*.png
+.env

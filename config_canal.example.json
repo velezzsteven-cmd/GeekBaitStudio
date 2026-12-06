@@ -1,0 +1,17 @@
+{
+  "canal": {
+    "nombre": "GeekBaitStudio",
+    "marca_agua": "@GeekBaitStudio",
+    "idioma": "es-MX"
+  },
+  "voz_defecto": "01_jorge_mx_dinamico",
+  "formato_9x16": {
+    "vista": "hibrido_4x3_blur",
+    "subtitulos_color": "#FFE600"
+  },
+  "redes": {
+    "publicar_automatico": false,
+    "orden": ["youtube", "tiktok", "facebook"],
+    "intervalo_lote_horas": 4
+  }
+}

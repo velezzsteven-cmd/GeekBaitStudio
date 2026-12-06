@@ -1,0 +1,11 @@
+{
+  "name": "anime-shorts-studio",
+  "displayName": "Anime Shorts Studio",
+  "version": "1.3.0",
+  "description": "Estudio multi-modelo para producción diaria y en lote (/teamwork) de videos de anime, series y videojuegos: Radar + Planificador de lotes + Guion cronológico (9:16 S/M/L y recap 4:3 máx. 4:30) + Cola FFmpeg + Portadas automáticas $0 + Preparador de recaps + Analítica semanal + Redes.",
+  "suggestedPrompts": [
+    "Busca estrenos confirmados, opiniones populares, bugs y datos curiosos y arma el lote del día en cola_diaria.json",
+    "Produce el lote del día de cola_diaria.json en Modo Lote con guiones, cola FFmpeg, portadas y redes",
+    "Analiza las métricas de esta semana y actualiza aprendizajes_retencion.md"
+  ]
+}
