@@ -247,10 +247,13 @@ def main():
 
     formato = ep.get("formato_video", "estreno_9x16")
     is_recap = (formato == "recap_4x3")
+    is_manga = formato.startswith("manga_")
+    no_poster = is_recap or is_manga
+    use_lower_subs = is_recap or formato in ("manga_16x9", "manga_4x3")
 
     trimmed_files, all_words, seg_timings = [], [], []
     cur_t = 0.0
-    pause_gap = 0.12 if is_recap else 0.14
+    pause_gap = 0.12 if no_poster else 0.14
 
     for seg in segments:
         raw_mp3 = seg["mp3"]
@@ -270,7 +273,7 @@ def main():
             "id": seg["id"],
             "label": seg["label"],
             "clip_hint": seg["clip_hint"],
-            "is_poster": False if is_recap else bool(seg.get("is_poster", False)),
+            "is_poster": False if no_poster else bool(seg.get("is_poster", False)),
             "start": round(cur_t, 3),
             "duration": round(actual_dur, 3),
             "end": round(cur_t + actual_dur, 3),
@@ -289,7 +292,7 @@ def main():
     seg_timings[-1]["duration"] = round(seg_timings[-1]["duration"] + tail_pad, 3)
     seg_timings[-1]["end"] = round(total_dur, 3)
 
-    if is_recap:
+    if no_poster:
         poster_start = total_dur
         poster_dur = 0.0
     else:
@@ -298,7 +301,7 @@ def main():
         poster_start = next(s["start"] for s in seg_timings if s["is_poster"])
         poster_dur = round(total_dur - poster_start, 3)
 
-    tam = ep.get("duracion_tamano", "RECAP" if is_recap else "S")
+    tam = ep.get("duracion_tamano", "RECAP" if is_recap else ("MANGA" if is_manga else "S"))
     dur_cfg = cfg["duraciones_objetivo"].get(tam, cfg["duraciones_objetivo"]["S"])
     in_range = dur_cfg["min_segundos"] <= total_dur <= dur_cfg["max_segundos"]
     print(f"Formato: {formato} | Duracion exacta: {total_dur:.2f}s (Objetivo {tam}: {dur_cfg['min_segundos']}-{dur_cfg['max_segundos']}s | En rango: {in_range})", flush=True)
@@ -333,7 +336,7 @@ def main():
 
     save_status(assets_dir, "generando_subtitulos", 90, "en_progreso", "Creando SRT y ASS")
     srt_path = os.path.join(ep_dir, "subtitulos.srt")
-    if is_recap:
+    if use_lower_subs:
         ass_path = os.path.join(ep_dir, "subtitulos_recap.ass")
         build_recap_4x3_subtitles(all_words, ass_path, srt_path)
     else:

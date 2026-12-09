@@ -14,8 +14,13 @@ description: Redacta guiones de resumen de 1 capítulo de anime en máximo 4:30 
 > **Modo Lote (`/teamwork` o `cola_diaria.json`):** Si el coordinador ya entregó anime, capítulo, voz y `fuente_local` (o está en `cola_diaria.json`), **no preguntes** y pasa directo al Paso 1. Si existe `%USERPROFILE%\Desktop\anime_studio\aprendizajes_retencion.md`, aplícalo al gancho y ritmo.
 
 1. **Anime y número de capítulo** (ej. *Solo Leveling Cap. 1*).
-2. **Voz:** `04_hibrida_puck_dinamico` *(recomendada para ritmo rápido)*, `03_hibrida_charon_grave` *(recomendada para seinen/oscuro)*, `01_jorge_mx_dinamico` o `02_jorge_mx_grave_epico`.
-3. **Archivo fuente local** (ruta del `.mp4` del capítulo y opcionalmente `.srt`, si ya lo tiene en su PC).
+2. **Modo de presentación (`modo_presentacion`):**
+   - `agatha_duo_extremos`: desarrollo narrado por **Agatha** (`05_hibrida_leda_cohost`), cierre **permanente** en **Dúo ping-pong** e inicio en dúo **opcional** según criterio del guionista.
+   - `duo_completo`: todo el resumen alternando **Steven** y **Agatha**, cierre **permanente** en **Dúo ping-pong** e inicio opcional.
+   - `steven_duo_extremos`: desarrollo narrado por **Steven**, cierre **permanente** en **Dúo ping-pong** e inicio opcional.
+   *(Nota: en **Reels** derivados, el cierre en dúo también es opcional a criterio del video; cuando haya presentación inicial, usar siempre el estilo Dúo ping-pong. En `duo_completo`, alternar por actos y usar ping-pong solo en 1 discusión/broma clave + cierre para ahorrar llamadas TTS y dar química real entre Steven y Agatha).*
+3. **Voz de Steven** *(si aplica)*: `04_hibrida_puck_dinamico`, `03_hibrida_charon_grave`, `01_jorge_mx_dinamico` o `02_jorge_mx_grave_epico`. *(Agatha usa `05_hibrida_leda_cohost`).*
+4. **Archivo fuente local** (ruta del `.mp4` del capítulo y opcionalmente `.srt`, si ya lo tiene en su PC).
 
 ## Regla base "Anti-IA" y tono narrativo (obligatorio)
 - **Prohibido usar:** *"En un mundo donde"*, *"Sin embargo"*, *"Cabe destacar"*, *"Prepárate para"*, *"Adéntrate en"*, *"fascinante"*, *"épico"*, *"increíble"*, *"lo que no sabía es que"*.

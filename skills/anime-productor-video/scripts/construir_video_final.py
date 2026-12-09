@@ -8,6 +8,8 @@ import sys
 import imageio_ffmpeg
 from PIL import Image
 
+from marca_agua_dual import generar_png_marca_agua_dual
+
 CONFIG_PATH = os.path.join(os.environ.get("ANIME_STUDIO_DIR", os.path.join(os.path.expanduser("~"), "Desktop", "anime_studio")), "config_canal.json")
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 _STATUS_ASSETS_DIR = None
@@ -461,27 +463,26 @@ def main():
     step_done += 1
     progress_bar(step_done, total_steps, f"Video limpio CapCut ({tag}) ensamblado")
 
-    # Burn subtitles + optional watermark
+    # Burn subtitles + optional dual watermark ([Mini-Avatar + @GeekBaitStudio])
     final_mp4 = os.path.join(ep_dir, f"VIDEO_FINAL_{tag}.mp4")
     ass_esc = ass_subs.replace("\\", "/").replace(":", r"\:")
-    vf_final = f"ass='{ass_esc}'"
+    wm_png_path = os.path.join(assets_dir, f"watermark_dual_{tag}.png")
+    wm_png, wm_x, wm_y = generar_png_marca_agua_dual(cfg, out_w, out_h, wm_png_path)
 
-    marca = (cfg.get("canal", {}).get("marca_agua") or "").strip()
-    if marca:
-        opac = float(cfg.get("canal", {}).get("marca_agua_opacidad", 0.55))
-        safe_marca = marca.replace(":", r"\:").replace("'", "")
-        font_esc = r"C\:/Windows/Fonts/arialbd.ttf"
-        fsize = 28 if is_recap else 36
-        vf_final += (
-            f",drawtext=fontfile='{font_esc}':text='{safe_marca}':"
-            f"fontcolor=white@{opac:.2f}:fontsize={fsize}:borderw=3:bordercolor=black@{opac:.2f}:x=36:y=36"
-        )
-
-    run_ff([
-        "-i", clean_capcut_mp4, "-vf", vf_final,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "copy", "-movflags", "+faststart", final_mp4
-    ], timeout_s=420)
+    if wm_png and os.path.isfile(wm_png):
+        fc_final = f"[0:v]ass='{ass_esc}'[vsub];[vsub][1:v]overlay={wm_x}:{wm_y}:format=auto[vout]"
+        run_ff([
+            "-i", clean_capcut_mp4, "-i", wm_png,
+            "-filter_complex", fc_final, "-map", "[vout]", "-map", "0:a",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "copy", "-movflags", "+faststart", final_mp4
+        ], timeout_s=420)
+    else:
+        run_ff([
+            "-i", clean_capcut_mp4, "-vf", f"ass='{ass_esc}'",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "copy", "-movflags", "+faststart", final_mp4
+        ], timeout_s=420)
     step_done += 1
     progress_bar(step_done, total_steps, f"Subtitulos quemados en VIDEO_FINAL_{tag}.mp4")
 

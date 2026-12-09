@@ -19,7 +19,7 @@ Eliminar el bloqueo creativo diario y las pausas interactivas en `/teamwork` dur
 
 ## Reglas de composición del lote diario (punto dulce sostenible)
 - **Por defecto (si el usuario no especifica cantidad):** armar un lote de **3 a 4 videos/día**:
-  - `2–3` videos `estreno_9x16` (`S` o `M`, `hibrido_4x3_blur`, voz `04_hibrida_puck_dinamico` o `01_jorge_mx_dinamico`).
+  - `2–3` videos `estreno_9x16`: priorizar **`XS` (`35–50 s`)** como default para noticias rápidas; usar **`S` (`60–75 s`)** solo cuando el tema combine varios anuncios fuertes (ej. fecha + película + pausa) y reservar **`M` (`120–150 s`)** solo para especiales o análisis profundos. Vista `hibrido_4x3_blur`, voz `04_hibrida_puck_dinamico` o `01_jorge_mx_dinamico`.
   - `1` video `recap_4x3` (máx. `4:30`, voz `04_hibrida_puck_dinamico` o `03_hibrida_charon_grave`) **solo si** el usuario indicó capítulos locales disponibles; si no, completar con `estreno_9x16`.
 - **Slugs limpios y únicos:** `YYYYMMDD_<anime>_<tipo>` (minúsculas, sin acentos ni espacios, ej. `20261205_solo_leveling_s2_news`).
 - **Sin duplicados:** revisar carpetas existentes en `%USERPROFILE%\Desktop\anime_studio\episodios\` para no repetir temas recientes.
@@ -37,7 +37,7 @@ Eliminar el bloqueo creativo diario y las pausas interactivas en `/teamwork` dur
       "formato_video": "estreno_9x16",
       "titulo_anime": "Nombre oficial del anime",
       "tema_enfoque": "Fecha confirmada / polémica / dato curioso",
-      "duracion_tamano": "S",
+      "duracion_tamano": "XS",
       "vista_encuadre": "hibrido_4x3_blur",
       "voz_id": "04_hibrida_puck_dinamico",
       "fuente_local": "",
