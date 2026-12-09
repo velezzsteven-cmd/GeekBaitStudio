@@ -1,6 +1,15 @@
 # Anime Shorts Studio — Reglas de Eficiencia, Formatos y Paralelismo
 
-Carpeta única: `%USERPROFILE%\Desktop\anime_studio\` (`config_canal.json`, `banco_tendencias.md`, `muestras_voz\`, `episodios\<slug>\`, `entregas\<slug>\`).
+## Regla general de carpeta única y orden (OBLIGATORIA para todos los chats y agentes)
+- **Todo archivo relacionado con Anime Studio debe guardarse dentro de `%USERPROFILE%\Desktop\anime_studio\`** (prohibido dejar entregables, avatares nuevos, muestras o recursos finales dispersos en `brain\`, `Downloads\` o carpetas temporales):
+  - `config_canal.json` · `banco_tendencias.md` · `cola_diaria.json` · `aprendizajes_retencion.md`
+  - `episodios\<slug>\` (guiones, `episodio.json`, `assets\`, `fuente\`, MP4 final y `carpeta_capcut\`)
+  - `entregas\<slug>\` (`tiktok.md`, `youtube.md`, `facebook.md` y portadas PNG)
+  - `muestras_voz\` (pruebas de voz de Steven, Agatha y dúo)
+  - `cache_tts_global\` (caché compartida de audios/cierres TTS)
+  - `reportes_semanales\` (auditorías de métricas)
+  - `identidad_canal_loto\` (avatares base de Steven y Agatha en `agatha_referencias\`, sprites transparentes en `edicion_sombrero\expresiones_cache\`, `personaje_transparentes\`, `banners\`, `logo_sombrero\` y `catalogo_avatares.json`).
+- **Cierres fijos Dúo ping-pong + 1 episodio = 1 chat nuevo:** Reutilizar las plantillas de `cierres_duo_pingpong` en `config_canal.json` (`estandar_video_largo` / `debate_corto_o_reel`) para que salgan directo de `cache_tts_global\` con 0 llamadas extra a Gemini TTS, y trabajar siempre **1 episodio por chat nuevo** (guion en Claude Sonnet 5.5; producción en `flash` y redes en `flash_lite`).
 
 ## 3 formatos soportados (preguntar SIEMPRE al iniciar en `anime-guionista`)
 - **Formato A — `estreno_9x16` (estilo `@sectoranimetv`):** Vertical `1080×1920`, PVs oficiales + cierre con póster desenfocado + karaoke amarillo `#FFE600`, duraciones `XS (35–50s, default noticias rápidas)`, `S (60–75s)`, `M (120–150s)` o `L (180–220s)`. **Regla `0–5 s`:** entregar el dato exacto prometido en el título en la primera frase del Bloque 1. **Sin zoom extremo que corte personajes o baje calidad:** usa siempre bordes superior/inferior desenfocados en 2 vistas configurables: `cine_blur` (imagen completa 16:9 + blur) o `hibrido_4x3_blur` (4:3 suave + blur corto, por defecto).

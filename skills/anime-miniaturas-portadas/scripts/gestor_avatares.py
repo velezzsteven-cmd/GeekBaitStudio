@@ -14,7 +14,7 @@ import unicodedata
 from PIL import Image
 
 CONFIG_PATH = os.path.join(os.environ.get("ANIME_STUDIO_DIR", os.path.join(os.path.expanduser("~"), "Desktop", "anime_studio")), "config_canal.json")
-DEFAULT_BASE = os.path.join(os.environ.get("ANIME_STUDIO_DIR", os.path.join(os.path.expanduser("~"), "Desktop", "anime_studio")), "identidad_canal")
+DEFAULT_BASE = os.path.join(os.environ.get("ANIME_STUDIO_DIR", os.path.join(os.path.expanduser("~"), "Desktop", "anime_studio")), "identidad_canal_loto", "edicion_sombrero")
 DEFAULT_CATALOG = os.path.join(DEFAULT_BASE, "catalogo_avatares.json")
 
 

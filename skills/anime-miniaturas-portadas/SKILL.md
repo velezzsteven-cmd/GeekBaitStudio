@@ -10,9 +10,9 @@ Scripts fijos:
 - `%USERPROFILE%\.gemini\config\plugins\anime-shorts-studio\skills\anime-miniaturas-portadas\scripts\generar_portadas.py`
 
 Índice maestro y caché:
-- Catálogo: `%USERPROFILE%\.gemini\antigravity\scratch\identidad_canal_loto\edicion_sombrero\catalogo_avatares.json`
-- Caché de expresiones/cosplays: `%USERPROFILE%\.gemini\antigravity\scratch\identidad_canal_loto\edicion_sombrero\expresiones_cache\`
-- Identidad base obligatoria: `%USERPROFILE%\.gemini\antigravity\scratch\identidad_canal_loto\edicion_sombrero\avatar_03_espalda_sonrisa\avatar_03_espalda_sonrisa_800x800.png` y `personaje_transparentes\`
+- Catálogo: `%USERPROFILE%\Desktop\anime_studio\identidad_canal_loto\edicion_sombrero\catalogo_avatares.json`
+- Caché de expresiones/cosplays: `%USERPROFILE%\Desktop\anime_studio\identidad_canal_loto\edicion_sombrero\expresiones_cache\`
+- Identidad base obligatoria: `%USERPROFILE%\Desktop\anime_studio\identidad_canal_loto\edicion_sombrero\avatar_03_espalda_sonrisa\avatar_03_espalda_sonrisa_800x800.png`, `personaje_transparentes\` y `agatha_referencias\`
 
 ## Paso 1 — Consulta obligatoria al catálogo (`catalogo_avatares.json`)
 Antes de invocar `image-generator`, analiza `episodio.json` (franquicia principal y emoción dominante: `sorpresa`, `hype`, `enojo`, `analisis`, `tristeza`, `risa`, `duda`) y consulta el catálogo:
